@@ -7,6 +7,7 @@ Commands: /today  /month [2026-12 | Dec | Dec 2026] [outlet]  /undo INVOICE_NO  
 """
 import logging
 import os
+import re
 import tempfile
 from datetime import datetime
 
@@ -20,7 +21,7 @@ import service
 from store import MemoryStore, SheetStore
 
 log = logging.getLogger("ccb")
-ALLOWED = {int(x) for x in os.environ.get("ALLOWED_USER_IDS", "").replace(" ", "").split(",") if x}
+ALLOWED = {int(x) for x in re.split(r"[,;\s]+", os.environ.get("ALLOWED_USER_IDS", "")) if x}
 
 
 def make_store():
