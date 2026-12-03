@@ -30,7 +30,7 @@ sudo apt-get install -y poppler-utils   # pdftotext
 pip install -r requirements.txt
 export TELEGRAM_BOT_TOKEN=...            # from BotFather
 export ALLOWED_USER_IDS=123456789        # your Telegram id (message the bot once to see it)
-export SHEET_ID=1MdHVBpQultkn54_5HeuRA8j-nLtwYo2zGS5GgndxabI
+export SHEET_ID=YOUR_SHEET_ID
 export GOOGLE_SERVICE_ACCOUNT_JSON=/path/key.json
 python bot.py
 ```
