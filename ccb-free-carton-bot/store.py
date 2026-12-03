@@ -47,7 +47,13 @@ def standing_for(rows, month, outlet):
 class SheetStore:
     def __init__(self, sheet_id: str, service_account_json: str):
         import gspread
-        self.sh = gspread.service_account(filename=service_account_json).open_by_key(sheet_id)
+        # accepts either a path to the key file, or the key's JSON text pasted into an env var
+        if service_account_json.strip().startswith("{"):
+            import json
+            gc = gspread.service_account_from_dict(json.loads(service_account_json))
+        else:
+            gc = gspread.service_account(filename=service_account_json)
+        self.sh = gc.open_by_key(sheet_id)
         self.log = self._tab("FC_Log", LOG_HEAD)
         self.summary = self._tab("FC_Summary", SUM_HEAD)
         self.alias_ws = self._tab("FC_Aliases", ["Invoice reference keyword", "Outlet"])

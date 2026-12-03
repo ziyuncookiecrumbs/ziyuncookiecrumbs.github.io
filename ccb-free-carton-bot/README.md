@@ -47,3 +47,5 @@ docker run -d --restart always \
 ```
 On Railway/Render, set the same four values as environment variables / a secret file in the dashboard.
 Never commit the token or the Google key (`*.json` is git-ignored).
+
+`GOOGLE_SERVICE_ACCOUNT_JSON` can be either a file path or the **whole key JSON pasted as the value** (easiest on Railway/Render).
