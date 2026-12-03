@@ -35,3 +35,15 @@ export GOOGLE_SERVICE_ACCOUNT_JSON=/path/key.json
 python bot.py
 ```
 Tests: `INVOICE_DIR=/folder/with/sample/pdfs python -m pytest tests`
+
+## Deploy with Docker (Railway / Render / Fly / any VPS)
+Bot: @Parker_Logistics_CCbot
+```bash
+docker build -t ccb-bot .
+docker run -d --restart always \
+  -e TELEGRAM_BOT_TOKEN=... -e ALLOWED_USER_IDS=... -e SHEET_ID=... \
+  -e GOOGLE_SERVICE_ACCOUNT_JSON=/secrets/key.json \
+  -v /path/to/key.json:/secrets/key.json:ro ccb-bot
+```
+On Railway/Render, set the same four values as environment variables / a secret file in the dashboard.
+Never commit the token or the Google key (`*.json` is git-ignored).
