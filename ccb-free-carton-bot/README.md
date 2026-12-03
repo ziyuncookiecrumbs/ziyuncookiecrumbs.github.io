@@ -49,3 +49,12 @@ On Railway/Render, set the same four values as environment variables / a secret 
 Never commit the token or the Google key (`*.json` is git-ignored).
 
 `GOOGLE_SERVICE_ACCOUNT_JSON` can be either a file path or the **whole key JSON pasted as the value** (easiest on Railway/Render).
+
+## Deploy on your own VPS (Debian/Ubuntu, systemd)
+```bash
+git clone -b claude/charming-curie-glfkxy https://github.com/ziyuncookiecrumbs/ziyuncookiecrumbs.github.io.git
+cd ziyuncookiecrumbs.github.io/ccb-free-carton-bot
+sudo bash deploy/install.sh        # asks for token, user IDs, sheet ID, key-file path
+```
+Logs: `journalctl -u ccb-bot -f` · Restart: `sudo systemctl restart ccb-bot`
+Update later: `git pull && sudo bash deploy/install.sh`
