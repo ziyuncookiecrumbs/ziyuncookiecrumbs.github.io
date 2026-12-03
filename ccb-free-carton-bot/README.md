@@ -1,0 +1,37 @@
+# Cookiecrumbs free-carton bot
+
+Send an invoice PDF to the Telegram bot → it reads the invoice number, date, outlet and
+dough cartons, records it in your Google Sheet and tells you how many free cartons that outlet has earned.
+Invoices are **not** saved anywhere; only the carton counts are.
+
+## The rule (copied from `DO - DOUGH (NOVEMBER 2026)`)
+Per outlet, per month (resets every month):
+- Normal / Premium / Pistachio cartons = whole cartons (half-cartons add up, then round down per tier)
+- SUM = Normal + Premium + Pistachio
+- **Free = INT(SUM / 11)** ("B10 F1": every 11 delivered = 10 paid + 1 free)
+- Normal to bill = Normal − Free (the free carton comes off the Normal tier)
+
+Tiers: Normal = C001–C008 · Premium = C009, C010, C013, C014 · Pistachio = C012.
+Only C0xx cookie cartons count. Cookie bites, Andes, packaging etc. are ignored.
+Edit `invoice.py` (`TIERS`) / `tally.py` (`GROUP`) if the rule changes.
+
+## Commands
+`/today` · `/month [Nov | 2026-11] [outlet]` · `/undo CCB20261201-005` · `/outlets` · `/help`
+New invoice reference the bot doesn't know → it asks once with buttons and remembers.
+
+## Setup
+1. Telegram: talk to @BotFather → `/newbot` → copy the token.
+2. Google: create a service account (Google Cloud → IAM → Service Accounts, enable the Sheets API),
+   download its JSON key, and **share your Google Sheet with the service account's e-mail as Editor**.
+   The bot adds three tabs (`FC_Log`, `FC_Summary`, `FC_Aliases`) and never touches your DO tabs.
+3. Run anywhere that stays on (small VPS, Railway, Render, Fly…):
+```bash
+sudo apt-get install -y poppler-utils   # pdftotext
+pip install -r requirements.txt
+export TELEGRAM_BOT_TOKEN=...            # from BotFather
+export ALLOWED_USER_IDS=123456789        # your Telegram id (message the bot once to see it)
+export SHEET_ID=1MdHVBpQultkn54_5HeuRA8j-nLtwYo2zGS5GgndxabI
+export GOOGLE_SERVICE_ACCOUNT_JSON=/path/key.json
+python bot.py
+```
+Tests: `INVOICE_DIR=/folder/with/sample/pdfs python -m pytest tests`
